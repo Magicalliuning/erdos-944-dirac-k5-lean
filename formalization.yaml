@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dirac's Conjecture for k = 5: A 5-Vertex-Critical Graph Without Critical Edges"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of Erdos944.erdos_944.variants.dirac_conjecture.k_eq_5 (Brown 1992): constructing a 5-vertex-critical graph without critical edges via the 17-vertex circulant Cayley graph Cay(ZMod 17, {+-1, +-3, +-4, +-5}) lifted to arbitrary Type u.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15"]
+
+sources:
+  - title: "A vertex critical graph without critical edges"
+    authors:
+      - "J. I. Brown"
+    type: "article"
+    location: "Discrete Math. 102 (1992), 99-101"
+    relationship: "formalizes"
+    note: "Self-contained witness Cay(ZMod 17, {+-1, +-3, +-4, +-5}) lifted to Type u with vertex-transitive 4-coloring of G - v and alpha(G - e) <= 4 for every edge e."
+  - title: "Formal Conjectures: ErdosProblems/944.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/944.lean"
+    type: "formalization"
+    location: "FormalConjectures/ErdosProblems/944.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of Erdos944.erdos_944.variants.dirac_conjecture.k_eq_5 using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+      notes: "Self-contained witness Cay(ZMod 17, {+-1, +-3, +-4, +-5}) lifted to Type u with vertex-transitive 4-coloring of G - v and alpha(G - e) <= 4 for every edge e."
+
+verification:
+  lean_version: "4.35.0"
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_rev: "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  build_command: "lake build"
+  comparator_config: "comparator.json"
+  external_kernels:
+    - "nanoda_bin"
+    - "con-ron"
+
+targets:
+  - name: "Erdos944.erdos_944.variants.dirac_conjecture.k_eq_5"
+    source_file: "FormalConjectures/ErdosProblems/944.lean"
+    challenge_file: "Challenge.lean"
+    solution_file: "Solution.lean"
+    status: "proved"
